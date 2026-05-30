@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>city bus Customer Information System</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+body{
+    background:#f4f6f9;
+}
+
+header{
+    background:#0f7a3f;
+    color:white;
+    padding:20px;
+    text-align:center;
+}
+
+nav{
+    background:#095d2f;
+    display:flex;
+    justify-content:center;
+    flex-wrap:wrap;
+}
+
+nav a{
+    color:white;
+    text-decoration:none;
+    padding:15px 20px;
+}
+
+nav a:hover{
+    background:#0f7a3f;
+}
+
+.container{
+    width:95%;
+    max-width:1200px;
+    margin:auto;
+    padding:20px;
+}
+
+.card{
+    background:white;
+    padding:20px;
+    margin-bottom:20px;
+    border-radius:8px;
+    box-shadow:0 2px 5px rgba(0,0,0,0.1);
+}
+
+h2{
+    color:#0f7a3f;
+    margin-bottom:10px;
+}
+
+.notice{
+    background:#fff3cd;
+    color:#856404;
+    border-left:5px solid #ffc107;
+}
+
+.search-box{
+    display:flex;
+    gap:10px;
+    margin-bottom:15px;
+}
+
+.search-box input{
+    flex:1;
+    padding:10px;
+    border:1px solid #ccc;
+    border-radius:5px;
+}
+
+.search-box button{
+    background:#0f7a3f;
+    color:white;
+    border:none;
+    padding:10px 20px;
+    cursor:pointer;
+    border-radius:5px;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+}
+
+table th, table td{
+    border:1px solid #ddd;
+    padding:10px;
+    text-align:left;
+}
+
+table th{
+    background:#0f7a3f;
+    color:white;
+}
+
+input, textarea{
+    width:100%;
+    padding:10px;
+    margin-top:5px;
+    margin-bottom:10px;
+    border:1px solid #ccc;
+    border-radius:5px;
+}
+
+button.submit-btn{
+    background:#0f7a3f;
+    color:white;
+    border:none;
+    padding:10px 20px;
+    cursor:pointer;
+}
+
+footer{
+    background:#095d2f;
+    color:white;
+    text-align:center;
+    padding:15px;
+}
+
+@media(max-width:768px){
+    table{
+        font-size:14px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>addis ababa city bus Customer Information System</h1>
+    <h1>አዲስ አበባ የከተማ አውቶቡስ የደንበኛ መረጃ ስርዓት </h1>
+    <p>Fast, Reliable and Customer Friendly Service</p>
+</header>
+
+<nav>
+    <a href="#about">About</a>
+    <a href="#routes">Routes(መስመር)</a>
+    <a href="#schedule">Schedule</a>
+    <a href="#fares">Fares(ታሪፍ)</a>
+    <a href="#feedback">Feedback(አስተያየት)</a>
+</nav>
+
+<div class="container">
+
+    <div class="card notice">
+        <h2>Service Announcement</h2>
+        <p id="announcement">
+            Welcome! Check schedules and route information before travel.
+        </p>
+    </div>
+
+    <div class="card" id="about">
+        <h2>Company Information</h2>
+        <p>
+            We provide safe and reliable transport services connecting
+            cities and communities. Customers can view schedules,
+            routes, fares and service updates through this portal.
+        </p>
+    </div>
+
+    <div class="card">
+        <h2>Search Route</h2>
+
+        <div class="search-box">
+            <input type="text" id="searchInput"
+                   placeholder="Enter destination or route">
+            <button onclick="searchRoute()">Search</button>
+        </div>
+
+        <p id="searchResult"></p>
+    </div>
+
+    <div class="card" id="routes">
+        <h2>Route Information</h2>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Route</th>
+                    <th>Origin</th>
+                    <th>Destination</th>
+                    <th>Travel Time</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>R001</td>
+                    <td>Addis Ababa</td>
+                    <td>Adama</td>
+                    <td>2 Hours</td>
+                </tr>
+                <tr>
+                    <td>R002</td>
+                    <td>Addis Ababa</td>
+                    <td>Hawassa</td>
+                    <td>5 Hours</td>
+                </tr>
+                <tr>
+                    <td>R003</td>
+                    <td>Addis Ababa</td>
+                    <td>Bahir Dar</td>
+                    <td>8 Hours</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="card" id="schedule">
+        <h2>Daily Schedule</h2>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Destination</th>
+                    <th>Departure Time</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                <tr>
+                    <td>Adama</td>
+                    <td>08:00 AM</td>
+                    <td>On Time</td>
+                </tr>
+
+                <tr>
+                    <td>Hawassa</td>
+                    <td>10:00 AM</td>
+                    <td>On Time</td>
+                </tr>
+
+                <tr>
+                    <td>legedadi </td>
+                    <td>06:00 AM</td>
+                    <td>Boarding</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="card" id="fares">
+        <h2>Fare Information</h2>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Destination</th>
+                    <th>Fare (ETB)</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                <tr>
+                    <td>Adama</td>
+                    <td>250</td>
+                </tr>
+
+                <tr>
+                    <td>Hawassa</td>
+                    <td>500</td>
+                </tr>
+
+                <tr>
+                    <td>Bahir Dar</td>
+                    <td>900</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="card" id="feedback">
+        <h2>Customer Feedback</h2>
+
+        <form id="feedbackForm">
+
+            <label>Full Name</label>
+            <input type="text" id="name" required>
+
+            <label>Email</label>
+            <input type="email" id="email" required>
+
+            <label>Message</label>
+            <textarea id="message" rows="5" required></textarea>
+
+            <button class="submit-btn" type="submit">
+                Submit Feedback
+            </button>
+
+        </form>
+
+        <br>
+
+        <div id="feedbackMessage"></div>
+    </div>
+
+</div>
+
+<footer>
+    <p>
+        Transport Customer Information System |
+        Phone: +251-000-000-000 |
+        Email: info@transport.com
+    </p>
+</footer>
+
+<script>
+
+const routes = [
+    {
+        route:"R001",
+        destination:"Adama",
+        fare:"250 ETB",
+        time:"08:00 AM"
+    },
+    {
+        route:"R002",
+        destination:"Hawassa",
+        fare:"500 ETB",
+        time:"10:00 AM"
+    },
+    {
+        route:"R003",
+        destination:"Bahir Dar",
+        fare:"900 ETB",
+        time:"06:00 AM"
+    }
+];
+
+function searchRoute(){
+
+    let keyword =
+        document.getElementById("searchInput")
+        .value
+        .toLowerCase();
+
+    let result =
+        routes.find(r =>
+            r.destination.toLowerCase().includes(keyword)
+        );
+
+    if(result){
+
+        document.getElementById("searchResult").innerHTML =
+        "<strong>Route:</strong> " + result.route +
+        "<br><strong>Destination:</strong> " + result.destination +
+        "<br><strong>Departure:</strong> " + result.time +
+        "<br><strong>Fare:</strong> " + result.fare;
+
+    }else{
+
+        document.getElementById("searchResult").innerHTML =
+        "No matching route found.";
+
+    }
+}
+
+document
+.getElementById("feedbackForm")
+.addEventListener("submit", function(e){
+
+    e.preventDefault();
+
+    let name =
+        document.getElementById("name").value;
+
+    document.getElementById("feedbackMessage").innerHTML =
+        "<b>Thank you, " + name +
+        ".</b> Your feedback has been received.";
+
+    this.reset();
+});
+
+setInterval(function(){
+
+    const messages = [
+        "Welcome! Check schedules before travel.",
+        "Arrive 30 minutes before departure.",
+        "Keep your ticket during the journey.",
+        "Contact customer service for assistance."
+    ];
+
+    let random =
+        Math.floor(Math.random()*messages.length);
+
+    document.getElementById("announcement")
+        .innerText = messages[random];
+
+}, 5000);
+
+</script>
+
+</body>
+</html>
